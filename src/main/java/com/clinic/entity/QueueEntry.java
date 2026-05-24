@@ -19,6 +19,9 @@ public class QueueEntry {
 
     private String patientCity;
 
+    private String patientCategory;
+
+    private String patientDescription;
 
     @Column(nullable = false)
     private String status;
@@ -53,6 +56,7 @@ public class QueueEntry {
         this.patientPhone = patientPhone;
     }
 
+
     public String getPatientCity() {
         return patientCity;
     }
@@ -61,6 +65,21 @@ public class QueueEntry {
         this.patientCity = patientCity;
     }
 
+    public String getPatientCategory() {
+        return patientCategory;
+    }
+
+    public void setPatientCategory(String patientCategory) {
+        this.patientCategory = patientCategory;
+    }
+
+    public String getPatientDescription() {
+        return patientDescription;
+    }
+
+    public void setPatientDescription(String patientDescription) {
+        this.patientDescription = patientDescription;
+    }
 
     public String getStatus() {
         return status;

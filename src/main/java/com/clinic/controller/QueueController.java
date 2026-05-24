@@ -25,9 +25,11 @@ public class QueueController {
         String patientName = body.get("patientName");
         String patientPhone = body.get("patientPhone");
         String patientCity = body.get("patientCity");
+        String patientCategory = body.get("patientCategory");
+        String patientDescription = body.get("patientDescription");
 
         try {
-            return service.joinQueue(patientName, patientPhone, patientCity);
+            return service.joinQueue(patientName, patientPhone, patientCity,patientCategory,patientDescription);
         } catch (IllegalArgumentException ex) {
             throw new org.springframework.web.server.ResponseStatusException(
                     org.springframework.http.HttpStatus.BAD_REQUEST,

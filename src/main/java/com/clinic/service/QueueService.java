@@ -15,7 +15,7 @@ public class QueueService {
         this.repository = repository;
     }
 
-    public QueueEntry joinQueue(String patientName, String patientPhone, String patientCity) {
+    public QueueEntry joinQueue(String patientName, String patientPhone, String patientCity,String patientCategory,String patientDescription) {
         validateJoinPayload(patientName, patientPhone, patientCity);
 
         int token = repository.findAll().size() + 1;
@@ -25,6 +25,8 @@ public class QueueService {
         entry.setPatientName(patientName.trim());
         entry.setPatientPhone(normalizePhone(patientPhone));
         entry.setPatientCity(patientCity.trim());
+        entry.setPatientCategory(patientCategory.trim());
+        entry.setPatientDescription(patientDescription);
         if(repository.count() == 0) {
         entry.setStatus("READY");
         }else{
